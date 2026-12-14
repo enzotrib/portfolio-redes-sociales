@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-label="Carrusel · apertura">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17171b"/>
+      <stop offset="0.55" stop-color="#101014"/>
+      <stop offset="1" stop-color="#0a0a0c"/>
+    </linearGradient>
+    <pattern id="grid" width="90" height="90" patternUnits="userSpaceOnUse">
+      <path d="M 90 0 L 0 0 0 90" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1.5"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#c8a97e" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#c8a97e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#g)"/>
+  <rect width="1080" height="1350" fill="url(#grid)"/>
+  <rect width="1080" height="1350" fill="url(#glow)"/>
+  <rect x="38" y="38" width="1004" height="1274" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2"/>
+  <g fill="#c8a97e" fill-opacity="0.85">
+    <circle cx="540" cy="555.3" r="12.96"/>
+  </g>
+  <text x="50%" y="50%" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+    font-size="63" font-weight="600" letter-spacing="-0.02em" fill="#e9e9ee">Carrusel · apertura</text>
+  <text x="50%" y="744.3" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+    font-size="28" letter-spacing="0.18em" fill="#8d8d99">CAFÉ DE ESPECIALIDAD</text>
+  <text x="76" y="1274" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+    font-size="23.8" letter-spacing="0.2em" fill="#6f6f7a">PLACEHOLDER</text>
+</svg>

@@ -1,0 +1,326 @@
+---
+import Base from "../layouts/Base.astro";
+import Carousel from "../components/Carousel.astro";
+import ReelGrid from "../components/ReelGrid.astro";
+import {
+  site,
+  pillars,
+  clients,
+  works,
+  editorialWork,
+  services,
+  tools,
+  process,
+} from "../data/portfolio";
+
+const year = new Date().getFullYear();
+const initials = site.name
+  .split(" ")
+  .map((part) => part[0])
+  .join("")
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+<Base
+  title={`${site.name} — ${site.role}`}
+  description="Portfolio de diseño gráfico, carruseles editoriales, video vertical y copywriting técnico para redes sociales."
+>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#inicio">
+        <span class="brand__mark">{initials}</span>
+        <span>
+          {site.name}
+          <span class="brand__meta">Diseño &amp; contenido</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#trabajos">Trabajos</a>
+        <a href="#reels">Reels</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#sobre-mi">Herramientas</a>
+      </nav>
+      <a class="btn btn--primary" href="#contacto">Contacto</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero container" id="inicio">
+      <div class="hero__grid">
+        <div>
+          <p class="eyebrow">{site.role}</p>
+          <h1>
+            Diseño que <em>ordena</em>, contenido que se entiende.
+          </h1>
+          <p class="hero__intro">{site.intro}</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#trabajos">Ver trabajos</a>
+            <a class="btn btn--ghost" href="#reels">Ver reels</a>
+          </div>
+        </div>
+
+        <div class="hero__side">
+          <span class="availability">{site.availability}</span>
+          <p>
+            Combino diseño editorial en Photoshop, redacción técnica y producción ágil con
+            herramientas de IA para crear piezas consistentes en LinkedIn e Instagram.
+          </p>
+          <dl>
+            <div>
+              <dt>Base</dt>
+              <dd>{site.location}</dd>
+            </div>
+            <div>
+              <dt>Canales</dt>
+              <dd>LinkedIn · Instagram</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>Photoshop · Flow · Premiere · IA</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <dl class="pillars">
+        {
+          pillars.map((pillar) => (
+            <div>
+              <dt>{pillar.title}</dt>
+              <dd>{pillar.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <div class="container">
+      <div class="clients" aria-label="Proyectos incluidos en este portfolio">
+        <span class="clients__label">Proyectos incluidos</span>
+        {clients.map((client) => <span>{client}</span>)}
+      </div>
+    </div>
+
+    <section class="section" id="trabajos">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Trabajos seleccionados</p>
+            <h2 class="section__title">Carruseles, grillas y copy real.</h2>
+          </div>
+          <p class="section__note">
+            Deslizá cada carrusel para recorrer las placas y desplegá el bloque de copy para leer la
+            redacción de la publicación.
+          </p>
+        </div>
+
+        <div class="works">
+          {
+            works.map((work) => (
+              <article class="work" id={work.id}>
+                <div class="work__media">
+                  <Carousel slides={work.slides} label={`Carrusel de ${work.client}`} />
+                </div>
+                <div class="work__body">
+                  <p class="work__top">
+                    <span>{work.client}</span>
+                    <span>
+                      {work.sector} · {work.year}
+                    </span>
+                  </p>
+                  <h3>{work.title}</h3>
+                  <p class="work__summary">{work.summary}</p>
+                  <ul class="tags">
+                    {work.roles.map((role) => (
+                      <li>{role}</li>
+                    ))}
+                  </ul>
+                  <div class="work__meta">
+                    <span>{work.channel}</span>
+                    <span>{work.format}</span>
+                  </div>
+                  <details class="work__copy">
+                    <summary>Ver copy de la publicación</summary>
+                    <pre>{work.copy}</pre>
+                  </details>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <article class="editorial-work" id={editorialWork.id}>
+          <div class="editorial-work__intro">
+            <p class="work__top">
+              <span>{editorialWork.client}</span>
+              <span>
+                {editorialWork.sector} · {editorialWork.year}
+              </span>
+            </p>
+            <h3>{editorialWork.title}</h3>
+            <p class="work__summary">{editorialWork.summary}</p>
+            <ul class="tags">
+              {editorialWork.roles.map((role) => (
+                <li>{role}</li>
+              ))}
+            </ul>
+            <div class="editorial-work__actions">
+              <a
+                class="btn btn--ghost"
+                href={editorialWork.blogUrl}
+                target="_blank"
+                rel="noopener"
+              >
+                Ver blog completo en neuronic.com.ar/blog ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="editorial-work__list">
+            <p class="editorial-work__heading">Selección de notas publicadas</p>
+            <ul>
+              {
+                editorialWork.articles.map((article) => (
+                  <li>
+                    <a href={article.href} target="_blank" rel="noopener">
+                      <span class="editorial-work__topic">{article.topic}</span>
+                      <strong>{article.title}</strong>
+                      <span class="editorial-work__arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="reels">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Video vertical · VerbaMeet</p>
+            <h2 class="section__title">Reels pensados para retener y explicar.</h2>
+          </div>
+          <p class="section__note">
+            Piezas verticales 9:16 producidas para mi proyecto propio. Tocá cualquier miniatura para
+            reproducir el video completo.
+          </p>
+        </div>
+
+        <ReelGrid />
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Capacidades</p>
+            <h2 class="section__title">Lo que puedo tomar a mi cargo.</h2>
+          </div>
+          <p class="section__note">
+            Diseño visual, redacción y producción multicanal bajo manuales de marca.
+          </p>
+        </div>
+
+        <div class="services">
+          {
+            services.map((service) => (
+              <article class="service">
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <ul>
+                  {service.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="process">
+          {
+            process.map((step) => (
+              <article>
+                <span>{step.step}</span>
+                <h4>{step.title}</h4>
+                <p>{step.text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre-mi">
+      <div class="container about">
+        <div class="about__copy">
+          <p class="eyebrow">Enfoque &amp; herramientas</p>
+          <h2 class="section__title">Criterio visual, claridad técnica y ejecución ágil.</h2>
+          <p style="margin-top: 24px;">
+            Trabajo en el punto medio entre el diseño gráfico y la comunicación escrita: tomo
+            temas técnicos —ciberseguridad, software, inteligencia artificial o producto digital— y
+            los convierto en carruseles, grillas y videos cortos fáciles de leer y fieles a cada
+            identidad de marca.
+          </p>
+          <p>
+            Cuido tanto la composición de cada placa como el copy que la acompaña, buscando que
+            cada pieza funcione de verdad en LinkedIn e Instagram y respete los lineamientos
+            visuales del proyecto.
+          </p>
+        </div>
+
+        <div class="tools-card" aria-label="Herramientas de trabajo">
+          <p class="eyebrow" style="margin-bottom: 14px;">Stack de producción</p>
+          <ul class="tools-list">
+            {
+              tools.map((tool) => (
+                <li>
+                  <strong>{tool.name}</strong>
+                  <span>{tool.detail}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contacto">
+      <div class="container">
+        <p class="eyebrow" style="justify-content: center;">Contacto</p>
+        <h2>¿Conversamos sobre el rol o tu próximo proyecto?</h2>
+        <p>
+          Escribime por mail, LinkedIn o WhatsApp y coordinamos una llamada.
+        </p>
+        <a class="contact__mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <ul class="socials">
+          {
+            site.socials.map((social) => (
+              <li>
+                <a
+                  href={social.href}
+                  target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={social.href.startsWith("mailto:") ? undefined : "noopener"}
+                >
+                  {social.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>© {year} {site.name}. Portfolio de diseño y contenido.</span>
+      <span>{site.location}</span>
+    </div>
+  </footer>
+</Base>

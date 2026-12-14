@@ -1,0 +1,113 @@
+---
+import { reels } from "../data/portfolio";
+---
+
+<div class="reels">
+  {
+    reels.map((reel) => (
+      <button
+        class="reel"
+        type="button"
+        data-reel
+        data-video={reel.video}
+        data-poster={reel.poster}
+        data-title={reel.title}
+        data-meta={`${reel.platform} · ${reel.meta}`}
+        data-caption={reel.caption}
+        aria-label={`Reproducir ${reel.title}`}
+      >
+        <span class="reel__media">
+          <img
+            src={reel.poster}
+            alt={reel.alt}
+            width="720"
+            height="1280"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="reel__platform">{reel.platform}</span>
+          <span class="reel__play" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.5v13l11-6.5z" />
+            </svg>
+          </span>
+        </span>
+        <span class="reel__meta">
+          <strong>{reel.title}</strong>
+          <span>{reel.meta}</span>
+        </span>
+      </button>
+    ))
+  }
+</div>
+
+<dialog class="reel-modal" data-modal aria-label="Reproductor de reel">
+  <div class="reel-modal__media">
+    <video
+      data-modal-video
+      controls
+      playsinline
+      preload="metadata"
+      width="720"
+      height="1280"
+    ></video>
+  </div>
+  <div class="reel-modal__body">
+    <div>
+      <h4 data-modal-title>Reel</h4>
+      <p data-modal-meta></p>
+      <p class="reel-modal__caption" data-modal-caption></p>
+    </div>
+    <button class="reel-modal__close" type="button" data-close aria-label="Cerrar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const modal = document.querySelector<HTMLDialogElement>("[data-modal]");
+  const modalVideo = document.querySelector<HTMLVideoElement>("[data-modal-video]");
+  const modalTitle = document.querySelector<HTMLElement>("[data-modal-title]");
+  const modalMeta = document.querySelector<HTMLElement>("[data-modal-meta]");
+  const modalCaption = document.querySelector<HTMLElement>("[data-modal-caption]");
+  const closeButton = document.querySelector<HTMLButtonElement>("[data-close]");
+
+  const stopVideo = () => {
+    if (!modalVideo) return;
+    modalVideo.pause();
+    modalVideo.currentTime = 0;
+  };
+
+  const open = (button: HTMLElement) => {
+    if (!modal || !modalVideo || !modalTitle || !modalMeta || !modalCaption) return;
+    modalVideo.poster = button.dataset.poster ?? "";
+    modalVideo.src = button.dataset.video ?? "";
+    modalTitle.textContent = button.dataset.title ?? "Reel";
+    modalMeta.textContent = button.dataset.meta ?? "";
+    modalCaption.textContent = button.dataset.caption ?? "";
+    modal.showModal();
+    document.body.classList.add("modal-open");
+    modalVideo.play().catch(() => {});
+  };
+
+  const close = () => {
+    stopVideo();
+    modal?.close();
+    document.body.classList.remove("modal-open");
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-reel]").forEach((button) => {
+    button.addEventListener("click", () => open(button));
+  });
+
+  closeButton?.addEventListener("click", close);
+  modal?.addEventListener("click", (event) => {
+    if (event.target === modal) close();
+  });
+  modal?.addEventListener("close", () => {
+    stopVideo();
+    document.body.classList.remove("modal-open");
+  });
+</script>
